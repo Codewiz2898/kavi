@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: shop-harness
+Version: 0.1.0
+Summary: An AI agent harness (planner + tools + execution engine + memory + policy) for a shopping assistant.
+Requires-Python: >=3.10
+Provides-Extra: live
+Requires-Dist: anthropic>=0.40; extra == "live"
+Provides-Extra: amazon
+Requires-Dist: paapi5-python-sdk>=1.1.0; extra == "amazon"
+Provides-Extra: flipkart
+Requires-Dist: requests>=2.31; extra == "flipkart"
+Provides-Extra: myntra
+Requires-Dist: requests>=2.31; extra == "myntra"
+Provides-Extra: scrape
+Requires-Dist: requests>=2.31; extra == "scrape"
+Requires-Dist: beautifulsoup4>=4.12; extra == "scrape"
+Provides-Extra: browser
+Requires-Dist: playwright>=1.40; extra == "browser"
+Provides-Extra: dev
+Requires-Dist: pytest>=7; extra == "dev"

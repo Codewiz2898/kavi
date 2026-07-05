@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shop-harness"
+version = "0.1.0"
+description = "An AI agent harness (planner + tools + execution engine + memory + policy) for a shopping assistant."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Only needed for the LIVE (real Claude) planner.
+live = ["anthropic>=0.40"]
+# LangChain-based planner (alternative brain). Prefer Python 3.11–3.13 wheels.
+langchain = ["langchain>=0.3", "langchain-anthropic>=0.3"]
+# Only needed for the real Amazon PA-API 5.0 search integration.
+amazon = ["paapi5-python-sdk>=1.1.0"]
+# Real Flipkart / Myntra integrations use plain REST via requests.
+flipkart = ["requests>=2.31"]
+myntra = ["requests>=2.31"]
+# Generic HTML scraper adapter (compliance-gated; see integrations/scraper.py).
+scrape = ["requests>=2.31", "beautifulsoup4>=4.12"]
+# User-in-the-loop browser automation (see integrations/browser.py).
+# After install run: playwright install chromium
+browser = ["playwright>=1.40"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+shop-harness = "shop_harness.cli:main"
+
+[tool.setuptools]
+packages = ["shop_harness"]

@@ -1,0 +1,32 @@
+{
+  "_README": "Copy to browsers.json (or point SHOP_HARNESS_BROWSERS at it) to register browser-backed search_<site> tools the planner can call. Each drives a REAL visible browser (user-in-the-loop). A tool refuses to run unless its site sets permitted:true — enable ONLY for sites you are authorized to automate. robots.txt / ToS still apply.",
+
+  "sites": [
+    {
+      "name": "AutomationExercise",
+      "base_url": "https://automationexercise.com",
+      "products_url": "https://automationexercise.com/products",
+      "search_input": "#search_product",
+      "search_button": "#submit_search",
+      "card_selector": ".features_items .product-image-wrapper",
+      "title_selector": ".productinfo p",
+      "price_selector": ".productinfo h2",
+      "currency": "INR",
+      "permitted": true
+    },
+
+    {
+      "_note": "DISABLED. Browser-scraping Amazon violates its Terms of Use (Amazon has challenged agent-driven browsing). Use the sanctioned PA-API tool 'search_amazon' instead (set AMZ_ACCESS_KEY/AMZ_SECRET_KEY/AMZ_PARTNER_TAG). This entry only documents how a site would be described; selectors are illustrative and it stays permitted:false.",
+      "name": "Amazon",
+      "base_url": "https://www.amazon.com",
+      "products_url": "https://www.amazon.com/s?k=placeholder",
+      "search_input": "#twotabsearchtextbox",
+      "search_button": "#nav-search-submit-button",
+      "card_selector": "div[data-component-type='s-search-result']",
+      "title_selector": "h2 span",
+      "price_selector": ".a-price .a-offscreen",
+      "currency": "USD",
+      "permitted": false
+    }
+  ]
+}

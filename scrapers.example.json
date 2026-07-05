@@ -1,0 +1,20 @@
+{
+  "_README": "Copy to scrapers.json (or point SHOP_HARNESS_SCRAPERS at it) to add scraper-backed retailers. Each entry registers a search_<name> tool. IMPORTANT: only set permitted=true for sites you are authorized to scrape (your own store, a source that permits automated access, or one where you have written permission). robots.txt is honored regardless. Do NOT enable sites whose Terms of Use forbid scraping (e.g. Myntra) — use their affiliate feed / official API instead.",
+
+  "stores": [
+    {
+      "name": "MyOwnStore",
+      "search_url": "https://store.example.com/search?q={query}",
+      "item_selector": "li.product-card",
+      "title_selector": "h3.product-title",
+      "price_selector": "span.price",
+      "rating_selector": "span.rating",
+      "link_selector": "a.product-link",
+      "currency": "INR",
+      "permitted": false,
+      "respect_robots": true,
+      "min_interval_s": 2.0,
+      "user_agent": "my-shop-bot/1.0 (+https://store.example.com/bot-info)"
+    }
+  ]
+}
